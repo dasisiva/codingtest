@@ -1,0 +1,27 @@
+<div class="dashboard">
+  <h2> Dashboard</h2>
+
+  <div *ngIf="!investments.length" class="empty">
+    No investments 
+  </div>
+
+  <table *ngIf="investments.length" class="mat-elevation-z2">
+    <thead>
+      <tr>
+        <th>Asset Type</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let inv of investments">
+        <td>{{ inv.assetType }}</td>
+        <td>{{ inv.quantity }}</td>
+        <td>{{ inv.purchasePrice  }}</td>
+        <td>{{ inv.purchaseDate  }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
